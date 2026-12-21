@@ -1,0 +1,128 @@
+/* =========================================================
+   solar.css · Solar Index, the opening of the portfolio
+   The portfolio told as a walk outward from the Sun, one planet per section.
+   The stage is always Papaya & Carbon (dark), in both site themes: it is space.
+   Everything is scoped under .solar so it cannot leak into the rest of the site.
+   DOM motion is transform/opacity only. No blur, glass, glow, halos or drop shadows.
+   ========================================================= */
+.solar {
+  color-scheme: dark;
+  --bg: #121212; --paper: #1C1C1C;
+  --ink: #F5F5F5; --ink-2: #D6D6D6; --muted: #9A9A9A;
+  --line: rgba(245,245,245,.14); --line-2: rgba(245,245,245,.28);
+  --accent: #FF8000; --on-accent: #121212;
+  --pad: clamp(20px, 6vw, 96px);
+  --vh: 100vh;
+  --sol-ease: cubic-bezier(.2,.7,.2,1);
+  position: relative;
+  height: calc(var(--n, 10) * var(--vh));
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--sans);
+}
+@supports (height: 100svh) { .solar { --vh: 100svh; } }
+@media (prefers-contrast: more) { .solar { --muted: #C8C8C8; --line: rgba(245,245,245,.4); --line-2: rgba(245,245,245,.7); } }
+
+.solar a { color: inherit; }
+.solar em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--accent); letter-spacing: -0.01em; }
+.solar :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.solar ::selection { background: var(--accent); color: var(--on-accent); }
+
+.solar-skip {
+  position: absolute; left: 20px; top: -80px; z-index: 60; padding: 10px 14px;
+  background: #FF8000; color: #121212; font: 500 13px var(--mono); border-radius: 6px;
+}
+.solar-skip:focus { top: 86px; }
+
+/* the site nav stays solid over space in both themes */
+.has-solar .nav { background: var(--paper); border-color: var(--ink); }
+
+/* ---------- pinned stage ---------- */
+.solar__stage { position: sticky; top: 0; height: var(--vh); overflow: hidden; background: var(--bg); }
+.solar__stars, .solar__gl, .solar__fallback { position: absolute; left: 0; top: 0; width: 100%; }
+.solar__stars { will-change: transform; }
+.solar__gl { height: 100%; }
+.solar__fallback { height: 100%; display: none; }
+.solar.no-gl .solar__gl { display: none; }
+.solar.no-gl .solar__fallback { display: block; }
+
+/* still-image fallback for browsers without WebGL (or pages opened from file://) */
+.solar .disc { position: absolute; left: 0; top: 0; border-radius: 50%; background-color: var(--c, #555); background-size: 200% 100%; background-position: 30% 50%; opacity: 0; will-change: transform, opacity; }
+.solar .disc::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at var(--lx, 35%) var(--ly, 40%), transparent 0 38%, rgba(0,0,0,.55) 72%, rgba(0,0,0,.92) 100%); }
+.solar .disc.is-sun::after { background: radial-gradient(circle, transparent 0 55%, rgba(0,0,0,.35) 100%); }
+
+/* ---------- HUD (sits below the fixed site nav) ---------- */
+.solar__top { position: absolute; z-index: 3; left: var(--pad); right: var(--pad); top: calc(var(--nav-h, 72px) + 22px); display: flex; justify-content: flex-end; align-items: baseline; gap: 16px; font: 500 11px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); pointer-events: none; }
+.solar__where { padding: 7px 10px; margin: -7px -10px; background: var(--bg); border-radius: 4px; } /* solid chips: legible over a planet */
+.solar__where { display: flex; gap: 14px; }
+.solar__where .js-count { color: var(--ink); }
+.solar__where .js-body { color: var(--accent); }
+
+.solar__nav { position: absolute; z-index: 3; left: var(--pad); right: var(--pad); bottom: 22px; }
+.solar__track { position: absolute; left: 4px; right: 4px; top: 4px; height: 1px; background: var(--line); }
+.solar__track i { position: absolute; inset: 0; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+.solar__stops { position: relative; display: flex; justify-content: space-between; }
+.solar .stop { display: grid; justify-items: center; gap: 8px; background: none; border: 0; color: var(--muted); font: 500 10px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; padding: 0 0 2px; }
+.solar .stop::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--bg); transition: background .2s, border-color .2s; }
+.solar .stop:first-child { justify-items: start; }
+.solar .stop:last-child { justify-items: end; }
+.solar .stop:hover, .solar .stop[aria-current="step"] { color: var(--ink); }
+.solar .stop[aria-current="step"]::before { background: var(--accent); border-color: var(--accent); }
+.solar .stop .n { color: var(--accent); margin-right: 6px; }
+.solar .stop > span { padding: 4px 6px; margin: -4px -6px; background: var(--bg); border-radius: 3px; }
+
+/* ---------- text steps ---------- */
+.solar__steps { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.solar .step { position: absolute; top: 52%; left: var(--pad); width: min(560px, 44vw); transform: translate3d(0,-50%,0); pointer-events: none; }
+.solar .step.is-right { left: auto; right: var(--pad); }
+.solar .step.is-active { pointer-events: auto; }
+
+/* lines rise in only after the previous text has fully faded (exit .22s < enter delay .26s) */
+.solar .ln { opacity: 0; transform: translate3d(0, 22px, 0); transition: opacity .2s ease, transform .22s ease; }
+.solar .step.is-active .ln { opacity: 1; transform: none; transition: opacity .6s var(--sol-ease), transform .8s var(--sol-ease); transition-delay: calc(.26s + var(--d, 0) * 80ms); }
+
+.solar .step__eyebrow { display: flex; align-items: center; gap: 12px; font: 500 12px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 22px; }
+.solar .step__eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--accent); }
+.solar .step__title { font: 700 clamp(40px, 5.2vw, 82px)/.98 var(--display); letter-spacing: -0.035em; color: var(--ink); margin-bottom: 22px; text-wrap: balance; }
+.solar .step__title em { font-size: 1.06em; }
+.solar .step__title .big { color: var(--accent); font-weight: 700; }
+.solar .step__body { color: var(--ink-2); font-size: clamp(16px, 1.15vw, 18px); max-width: 46ch; margin-bottom: 26px; }
+.solar .step__proof { display: flex; flex-wrap: wrap; font: 500 12.5px/1 var(--mono); letter-spacing: .06em; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 16px; margin-bottom: 26px; }
+.solar .step__proof > * { padding: 4px 16px; border-left: 1px solid var(--line); }
+.solar .step__proof > *:first-child { padding-left: 0; border-left: 0; }
+.solar .step__proof b { font: 700 15px/1 var(--display); color: var(--accent); margin-right: 6px; letter-spacing: 0; }
+.solar .step__proof a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.solar .step__proof a:hover { color: var(--accent); }
+.solar .step__planet { font: italic 400 19px/1.35 var(--serif); color: var(--muted); }
+.solar .step__hint { display: block; margin-top: 14px; font: 500 11px/1 var(--mono); font-style: normal; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-2); }
+
+/* ---------- phones: planet peeks from the top, text below ---------- */
+@media (max-width: 760px), (max-aspect-ratio: 5/6) {
+  .solar .step, .solar .step.is-right { top: auto; bottom: 84px; left: var(--pad); right: var(--pad); width: auto; transform: none; }
+  .solar .step__title { font-size: clamp(34px, 9.4vw, 54px); margin-bottom: 16px; }
+  .solar .step__eyebrow { margin-bottom: 16px; }
+  .solar .step__body { margin-bottom: 18px; }
+  .solar .step__proof { margin-bottom: 16px; padding-top: 12px; row-gap: 8px; }
+  .solar .step__planet { font-size: 17px; }
+  .solar__where .js-au { display: none; }
+  .solar .stop .l { display: none; }
+  .solar .stop .n { margin: 0; }
+}
+@media (max-height: 620px) and (min-width: 761px) {
+  .solar .step__title { font-size: clamp(32px, 4vw, 52px); }
+  .solar .step__planet { display: none; }
+}
+
+/* ---------- reduced motion: instant state changes ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .solar .ln, .solar .step.is-active .ln { transition: none !important; transform: none; }
+  .solar .stop::before { transition: none; }
+}
+
+/* ---------- no JavaScript: plain stacked sections ---------- */
+html:not(.js) .solar { height: auto; padding-top: calc(var(--nav-h, 72px) + 20px); }
+html:not(.js) .solar__stage { position: static; height: auto; overflow: visible; }
+html:not(.js) .solar__stars, html:not(.js) .solar__gl, html:not(.js) .solar__nav, html:not(.js) .solar__top { display: none; }
+html:not(.js) .solar__steps { position: static; }
+html:not(.js) .solar .step { position: static; transform: none; width: auto; max-width: 720px; padding: 10vh var(--pad); border-bottom: 1px solid var(--line); pointer-events: auto; }
+html:not(.js) .solar .ln { opacity: 1; transform: none; }

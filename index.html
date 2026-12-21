@@ -5,18 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mritunjaya Pancholi · Salesforce Technical Consultant</title>
   <meta name="description" content="Mritunjaya Pancholi — Salesforce Technical Consultant, 12x certified, Revenue Cloud specialist and creator of the open-source Salesforce CML Tool." />
-  <meta name="theme-color" content="#d8d3c8" />
+  <meta name="theme-color" content="#F7F3EC" />
+  <meta name="color-scheme" content="light dark" />
+  <!-- v5: pick the theme before first paint (saved choice, else the OS setting) so there is no flash -->
+  <script>
+    (function () {
+      var d = document.documentElement, t;
+      d.classList.add("js");
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      d.setAttribute("data-theme", t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute("content", t === "dark" ? "#121212" : "#F7F3EC");
+    })();
+  </script>
   <meta property="og:title" content="Mritunjaya Pancholi · Salesforce Technical Consultant" />
   <meta property="og:description" content="5+ years in the Salesforce ecosystem. 12x certified. Revenue Cloud, CML and developer tooling." />
   <meta property="og:image" content="assets/img/profile.jpg" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23d8d3c8'/><text x='50%25' y='58%25' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23005b94'>mp</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23F7F3EC' stroke='%238A1026' stroke-width='2'/><text x='50%25' y='58%25' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%238A1026'>mp</text></svg>" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/planets/sun.jpg" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="solar.css" />
 </head>
 <body>
+  <a class="solar-skip" href="#about">Skip the solar system</a>
 
   <!-- ============ SVG ICON SPRITE ============ -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -25,6 +41,7 @@
         <stop offset="0" stop-color="#5ac8fa" /><stop offset="1" stop-color="#2997ff" />
       </linearGradient>
     </defs>
+    <symbol id="i-cloud-solid" viewBox="0 0 64 44"><path d="M15 41a12 12 0 0 1-2.6-23.7A15.5 15.5 0 0 1 40.6 10.6 11 11 0 0 1 53 19.2 11 11 0 0 1 51 41Z"/></symbol>
     <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 0 1-.6-9.96A6 6 0 0 1 18 7.5 4.5 4.5 0 0 1 17.5 18H7Z"/></symbol>
     <symbol id="i-revenue" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/><path d="M16 7h4v4"/></symbol>
     <symbol id="i-sales" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/></symbol>
@@ -83,7 +100,7 @@
 
   <!-- ambient layers -->
   <div class="grain" aria-hidden="true"></div>
-  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__ring"><i class="cursor__orbit"></i></span><span class="cursor__dot"></span></div>
   <div class="scroll-progress" aria-hidden="true"></div>
 
   <!-- ============ NAV ============ -->
@@ -101,8 +118,15 @@
       <a href="#credentials">Credentials</a>
       <a href="#recognition">Recognition</a>
     </nav>
-    <a href="#contact" class="btn btn--sm btn--ghost nav__cta magnetic">Let's talk</a>
-    <button class="nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+    <div class="nav__actions">
+      <a href="#contact" class="btn btn--sm btn--ghost nav__cta magnetic">Let's talk</a>
+      <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Night mode" title="Switch day / night">
+        <span class="theme-toggle__knob" aria-hidden="true"></span>
+        <svg class="tt-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="tt-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <button class="nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+    </div>
   </header>
 
   <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
@@ -115,86 +139,120 @@
 
   <main id="top">
 
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="hero">
-      <div class="hero__dots" aria-hidden="true"></div>
+    <!-- ============ SOLAR INDEX (opening: one planet per section, see solar.js) ============ -->
+    <section class="solar" id="solar" aria-label="Portfolio, told as a solar system">
+      <div class="solar__stage">
+        <canvas class="solar__stars" aria-hidden="true"></canvas>
+        <canvas class="solar__gl" aria-hidden="true"></canvas>
+        <div class="solar__fallback" aria-hidden="true"></div>
 
-      <div class="container hero__inner">
-        <div class="hero__copy">
-          <p class="eyebrow hero__eyebrow">
-            <span class="status-dot"></span>
-            Technical Consultant at Salesforce · Jaipur, India
-          </p>
-
-          <h1 class="hero__title" aria-label="Mritunjaya Pancholi">
-            <span class="line"><span class="split">Mritunjaya</span></span>
-            <span class="line"><span class="split split--italic">Pancholi<span class="accent-dot">.</span></span></span>
-          </h1>
-
-          <p class="hero__lede reveal" data-delay="600">
-            I design and build scalable <strong>Salesforce</strong> solutions, from
-            <em>Revenue Cloud</em> configuration to open-source developer tooling that makes complex
-            cross-org work safer and faster.
-          </p>
-
-          <div class="hero__actions reveal" data-delay="750">
-            <a href="#tools" class="btn btn--primary magnetic">
-              <span>Explore my work</span>
-              <svg class="ico"><use href="#i-arrow"/></svg>
-            </a>
-            <a href="https://www.salesforce.com/trailblazer/mrpancholi" target="_blank" rel="noopener" class="btn btn--ghost magnetic">
-              <svg class="ico"><use href="#i-mountain"/></svg>
-              <span>Trailblazer profile</span>
-            </a>
-          </div>
+        <div class="solar__top" aria-hidden="true">
+          <p class="solar__where"><span class="js-count">00 / 09</span> <span class="js-body">Sun</span> <span class="js-au">0 AU</span></p>
         </div>
 
-        <div class="hero__visual reveal" data-delay="300">
-          <div class="portrait" data-parallax="0.08">
-            <span class="shape shape--sun" aria-hidden="true"></span>
-            <span class="shape shape--arc" aria-hidden="true"></span>
-            <span class="shape shape--stripes" aria-hidden="true"></span>
-            <div class="portrait__badge" aria-hidden="true">
-              <svg viewBox="0 0 120 120">
-                <defs><path id="badge-path" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs>
-                <text><textPath href="#badge-path" textLength="280">SALESFORCE · REVENUE CLOUD · CML · TOOLING ·</textPath></text>
-              </svg>
-              <svg class="portrait__badge-core"><use href="#i-cloud"/></svg>
-            </div>
-            <div class="portrait__frame">
-              <img src="assets/img/profile.jpg" alt="Portrait of Mritunjaya Pancholi" width="970" height="945" fetchpriority="high" />
-            </div>
-            <div class="chip chip--a float">
-              <svg class="ico ico--grad"><use href="#i-verify"/></svg>
-              <div><b>12×</b><small>Salesforce Certified</small></div>
-            </div>
-            <div class="chip chip--b float" style="--float-delay:-2s">
-              <svg class="ico ico--gold"><use href="#i-star"/></svg>
-              <div><b>Five Star Ranger</b><small>Trailhead</small></div>
-            </div>
-            <div class="chip chip--c float" style="--float-delay:-4s">
-              <svg class="ico ico--grad"><use href="#i-agent"/></svg>
-              <div><b>Agentblazer Legend</b><small>2026</small></div>
-            </div>
-          </div>
+        <div class="solar__steps">
+          <article class="step" data-body="sun" data-label="Intro" aria-labelledby="t0">
+            <p class="ln step__eyebrow" style="--d:0">00 · Technical Consultant at Salesforce</p>
+            <h1 class="ln step__title" id="t0" style="--d:1">Mritunjaya <em>Pancholi.</em></h1>
+            <p class="ln step__body" style="--d:2">I design and build scalable Salesforce solutions, from Revenue Cloud configuration to open-source developer tooling.</p>
+            <p class="ln step__proof" style="--d:3"><span><b>5+</b> yrs</span><span><b>12×</b> certified</span><span>Revenue Cloud focus</span></p>
+            <p class="ln step__planet" style="--d:4">The Sun, where everything here orbits from. <span class="step__hint">Scroll to travel outward ↓</span></p>
+          </article>
+
+          <article class="step" data-body="mercury" data-label="About" aria-labelledby="t1">
+            <p class="ln step__eyebrow" style="--d:0">01 · About</p>
+            <h2 class="ln step__title" id="t1" style="--d:1">Understand it properly, then <em>ship</em>.</h2>
+            <p class="ln step__body" style="--d:2">Five years building on Salesforce. I trained as a civil engineer and spent two years as a researcher, and I still work that way.</p>
+            <p class="ln step__proof" style="--d:3"><span>Research mindset</span><span>Solution engineering</span><span>Builder of tools</span></p>
+            <p class="ln step__planet" style="--d:4">Mercury, first out from the Sun. Where the story starts.</p>
+          </article>
+
+          <article class="step" data-body="venus" data-label="Expertise" aria-labelledby="t2">
+            <p class="ln step__eyebrow" style="--d:0">02 · Expertise · Revenue Cloud</p>
+            <h2 class="ln step__title" id="t2" style="--d:1">Where I go <em>deep</em>.</h2>
+            <p class="ln step__body" style="--d:2">Quote-to-cash on Revenue Cloud: product configuration, pricing and the data model underneath, plus CML and Context Definitions.</p>
+            <p class="ln step__proof" style="--d:3"><span>Revenue Cloud</span><span>CPQ</span><span>CML</span><span>Flow</span></p>
+            <p class="ln step__planet" style="--d:4">Venus, the brightest thing in the night sky. The work I'm known for.</p>
+          </article>
+
+          <article class="step" data-body="earth" data-label="Journey" aria-labelledby="t3">
+            <p class="ln step__eyebrow" style="--d:0">03 · Journey</p>
+            <h2 class="ln step__title" id="t3" style="--d:1">From roads in the Himalayas to the <em>cloud</em>.</h2>
+            <p class="ln step__body" style="--d:2">Civil engineering at SKIT, road research at CSIR-CRRI, then Traction on Demand and Salesforce, as Technical Consultant since 2024.</p>
+            <p class="ln step__proof" style="--d:3"><span><b>2017</b> B.Tech</span><span><b>2020</b> CSIR-CRRI</span><span><b>2022</b> Salesforce</span></p>
+            <p class="ln step__planet" style="--d:4">Earth, home ground. Where the road started.</p>
+          </article>
+
+          <article class="step" data-body="mars" data-label="CML Tool" aria-labelledby="t4">
+            <p class="ln step__eyebrow" style="--d:0">04 · CML Tool</p>
+            <h2 class="ln step__title" id="t4" style="--d:1">Salesforce <em>CML Tool</em>.</h2>
+            <p class="ln step__body" style="--d:2">The open-source utility I built and maintain for Revenue Cloud: automated backups, deployment reviews and post-deploy checks across orgs.</p>
+            <p class="ln step__proof" style="--d:3"><a href="https://github.com/mrityu96/SalesforcesTool" target="_blank" rel="noopener">github.com/mrityu96/SalesforcesTool <span aria-hidden="true">↗</span></a></p>
+            <p class="ln step__planet" style="--d:4">Mars, the planet we build tools to explore.</p>
+          </article>
+
+          <article class="step" data-body="jupiter" data-label="Projects" aria-labelledby="t5">
+            <p class="ln step__eyebrow" style="--d:0">05 · Projects</p>
+            <h2 class="ln step__title" id="t5" style="--d:1">Clouds I've <em>delivered</em> on.</h2>
+            <p class="ln step__body" style="--d:2">Revenue, Communications, Experience, Financial Services and Service Cloud, plus the Copado CI/CD pipeline behind repeatable releases.</p>
+            <p class="ln step__proof" style="--d:3"><span><b>6</b> clouds</span><span>Enterprise delivery</span><span>Copado CI/CD</span></p>
+            <p class="ln step__planet" style="--d:4">Jupiter, the largest, with the most in orbit.</p>
+          </article>
+
+          <article class="step" data-body="saturn" data-label="Certifications" aria-labelledby="t6">
+            <p class="ln step__eyebrow" style="--d:0">06 · Certifications</p>
+            <h2 class="ln step__title" id="t6" style="--d:1"><b class="big">12×</b> Salesforce <em>Certified</em>.</h2>
+            <p class="ln step__body" style="--d:2">Plus 2 Accredited Professional credentials, Financial Services Cloud and Revenue Cloud, and 5 more from Vlocity and Copado.</p>
+            <p class="ln step__proof" style="--d:3"><span><b>12×</b> Certified</span><span><b>2×</b> Accredited</span><span><b>+5</b> more</span></p>
+            <p class="ln step__planet" style="--d:4">Saturn, ringed by its credentials.</p>
+          </article>
+
+          <article class="step" data-body="uranus" data-label="Recognition" aria-labelledby="t7">
+            <p class="ln step__eyebrow" style="--d:0">07 · Recognition</p>
+            <h2 class="ln step__title" id="t7" style="--d:1">Recognised for <em>impact</em>.</h2>
+            <p class="ln step__body" style="--d:2">The Achiever's Award twice, the FY24 Living our Values award, Five Star Ranger on Trailhead and Agentblazer Legend 2026.</p>
+            <p class="ln step__proof" style="--d:3"><span><b>2×</b> Achiever's Award</span><a href="https://www.salesforce.com/trailblazer/mrpancholi" target="_blank" rel="noopener">Trailblazer profile <span aria-hidden="true">↗</span></a></p>
+            <p class="ln step__planet" style="--d:4">Uranus, the one that spins differently and stands out.</p>
+          </article>
+
+          <article class="step" data-body="neptune" data-label="Contact" aria-labelledby="t8">
+            <p class="ln step__eyebrow" style="--d:0">08 · Contact</p>
+            <h2 class="ln step__title" id="t8" style="--d:1">Let's build something <em>remarkable</em>.</h2>
+            <p class="ln step__body" style="--d:2">Open to conversations about Salesforce architecture, Revenue Cloud and developer tooling.</p>
+            <p class="ln step__proof" style="--d:3"><a href="mailto:mpmritunjaya@gmail.com">mpmritunjaya@gmail.com</a><a href="https://www.linkedin.com/in/mrpancholi/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/mrityu96" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></p>
+            <p class="ln step__planet" style="--d:4">Neptune, the last planet. Send a signal.</p>
+          </article>
+
+          <article class="step" data-body="pluto" data-label="Sign-off" aria-labelledby="t9">
+            <p class="ln step__eyebrow" style="--d:0">09 · Sign-off</p>
+            <h2 class="ln step__title" id="t9" style="--d:1">Thanks for travelling <em>this far</em>.</h2>
+            <p class="ln step__body" style="--d:2">Small, far out and still worth the visit. Below, the full portfolio has every role, project and credential in detail.</p>
+            <p class="ln step__proof" style="--d:3"><a href="#solar" data-goto="0">Back to the Sun <span aria-hidden="true">↑</span></a><a href="#about">Full portfolio <span aria-hidden="true">↓</span></a></p>
+            <p class="ln step__planet" style="--d:4">Pluto, past the planets. Officially a dwarf, never left out.</p>
+          </article>
         </div>
-      </div>
 
-      <div class="container">
-        <dl class="stats">
-          <div class="stat reveal" data-delay="900"><dt><span class="count" data-to="5">0</span><sup>+</sup></dt><dd>Years in the Salesforce ecosystem</dd></div>
-          <div class="stat reveal" data-delay="1000"><dt><span class="count" data-to="12">0</span><sup>×</sup></dt><dd>Salesforce certifications</dd></div>
-          <div class="stat reveal" data-delay="1100"><dt><span class="count" data-to="2">0</span><sup>×</sup></dt><dd>Accredited Professional</dd></div>
-          <div class="stat reveal" data-delay="1200"><dt><span class="count" data-to="3">0</span></dt><dd>Company awards &amp; recognitions</dd></div>
-        </dl>
+        <nav class="solar__nav" aria-label="Jump to a planet">
+          <div class="solar__track" aria-hidden="true"><i class="js-fill"></i></div>
+          <div class="solar__stops"></div>
+        </nav>
       </div>
-
-      <a href="#about" class="scroll-cue" aria-label="Scroll to About"><span></span></a>
     </section>
 
     <!-- ============ MARQUEE ============ -->
-    <section class="marquee" aria-label="Clouds and technologies">
-      <div class="marquee__track">
+    <div class="ribbons">
+    <section class="marquee marquee--b" aria-label="What I focus on">
+      <div class="marquee__track" data-dir="1">
+        <div class="marquee__group">
+          <span>Quote-to-cash</span><span>Constraint modelling</span><span>Context Definitions</span><span>Metadata automation</span><span>Deployment safety</span><span>AI agents</span><span>Scalable architecture</span>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span>Quote-to-cash</span><span>Constraint modelling</span><span>Context Definitions</span><span>Metadata automation</span><span>Deployment safety</span><span>AI agents</span><span>Scalable architecture</span>
+        </div>
+      </div>
+    </section>
+    <section class="marquee marquee--a" aria-label="Clouds and technologies">
+      <div class="marquee__track" data-dir="-1">
         <div class="marquee__group">
           <span><svg class="ico"><use href="#i-revenue"/></svg>Revenue Cloud</span>
           <span><svg class="ico"><use href="#i-sales"/></svg>Sales Cloud</span>
@@ -225,6 +283,7 @@
         </div>
       </div>
     </section>
+    </div>
 
     <!-- ============ ABOUT ============ -->
     <section class="section about" id="about">
@@ -271,7 +330,7 @@
         <h2 class="section-title reveal">Where I go <em>deep</em>.</h2>
 
         <div class="bento">
-          <article class="bento__item bento__item--hero reveal spotlight">
+          <article class="bento__item bento__item--hero reveal spotlight" data-pause>
             <div class="bento__glow" aria-hidden="true"></div>
             <div class="bento__icon"><svg class="ico ico--xl"><use href="#i-revenue"/></svg></div>
             <p class="bento__kicker">Salesforce Platforms</p>
@@ -416,6 +475,13 @@
         <h2 class="section-title reveal">Salesforce <em>CML Tool</em>.</h2>
         <p class="section-sub reveal">An independent, open-source developer utility I created and maintain. It simplifies Salesforce Revenue Cloud development and metadata management, and makes complex cross-org operations more controlled and efficient.</p>
 
+        <figure class="cloud3d reveal" data-delay="200">
+          <div class="cloud3d__stage" tabindex="0" role="group" aria-roledescription="3D emblem" aria-label="Extruded 3D cloud emblem for Revenue Cloud and CML tooling. Drag it, or use the arrow keys to turn it.">
+            <div class="cloud3d__body" aria-hidden="true"><svg class="slab" style="--i:0" viewBox="0 0 64 44"><use href="#i-cloud-solid"/></svg><svg class="slab" style="--i:1" viewBox="0 0 64 44"><use href="#i-cloud-solid"/></svg><svg class="slab" style="--i:2" viewBox="0 0 64 44"><use href="#i-cloud-solid"/></svg><svg class="slab" style="--i:3" viewBox="0 0 64 44"><use href="#i-cloud-solid"/></svg><svg class="slab" style="--i:4" viewBox="0 0 64 44"><use href="#i-cloud-solid"/></svg><svg class="slab" style="--i:5" viewBox="0 0 64 44"><use href="#i-cloud-solid"/></svg><svg class="slab" style="--i:6" viewBox="0 0 64 44"><use href="#i-cloud-solid"/></svg><svg class="slab" style="--i:7" viewBox="0 0 64 44"><use href="#i-cloud-solid"/></svg><svg class="slab" style="--i:8" viewBox="0 0 64 44"><use href="#i-cloud-solid"/></svg><svg class="slab" style="--i:9" viewBox="0 0 64 44"><use href="#i-cloud-solid"/></svg><svg class="slab" style="--i:10" viewBox="0 0 64 44"><use href="#i-cloud-solid"/></svg><svg class="slab" style="--i:11" viewBox="0 0 64 44"><use href="#i-cloud-solid"/></svg><svg class="slab" style="--i:12" viewBox="0 0 64 44"><use href="#i-cloud-solid"/></svg><span class="cloud3d__label">CML</span></div>
+          </div>
+          <figcaption class="mono" aria-hidden="true">↔ drag the cloud</figcaption>
+        </figure>
+
         <div class="showcase reveal">
           <div class="window">
             <div class="window__bar">
@@ -517,22 +583,96 @@
         <div class="cred-head">
           <h2 class="section-title reveal"><span class="big-num"><span class="count" data-to="12">0</span>×</span> Salesforce<br /><em>Certified.</em></h2>
           <p class="section-sub reveal">Plus 2 Salesforce Accredited Professional credentials and 5 more from Vlocity and Copado.</p>
+          <figure class="emblem3d reveal" data-delay="150">
+            <div class="cube-stage" tabindex="0" role="group" aria-roledescription="3D emblem" aria-label="Rotating cube with six faces: 12× Certified, Technical Consultant, Revenue Cloud, CML, Agentforce and Data Cloud. Drag it, or use the arrow keys to turn it.">
+              <div class="cube" aria-hidden="true">
+                <span class="cube__face cube__face--f"><em class="cube__rib">CERT</em><svg class="cube__ico"><use href="#i-verify"/></svg><b>12×</b><small>Certified</small></span>
+                <span class="cube__face cube__face--r"><em class="cube__rib">ROLE</em><svg class="cube__ico"><use href="#i-briefcase"/></svg><b>TC</b><small>Technical Consultant</small></span>
+                <span class="cube__face cube__face--b"><em class="cube__rib">CLOUD</em><svg class="cube__ico"><use href="#i-revenue"/></svg><b>RC</b><small>Revenue Cloud</small></span>
+                <span class="cube__face cube__face--l"><em class="cube__rib">TOOL</em><svg class="cube__ico"><use href="#i-code"/></svg><b>CML</b><small>Constraint modelling</small></span>
+                <span class="cube__face cube__face--t"><em class="cube__rib">AI</em><svg class="cube__ico"><use href="#i-agent"/></svg><b>AF</b><small>Agentforce</small></span>
+                <span class="cube__face cube__face--u"><em class="cube__rib">DATA</em><svg class="cube__ico"><use href="#i-data"/></svg><b>DC</b><small>Data Cloud</small></span>
+              </div>
+            </div>
+            <figcaption class="mono" aria-hidden="true">↔ drag to turn</figcaption>
+          </figure>
         </div>
 
         <div class="cert-grid">
-          <div class="cert reveal spotlight"><svg class="ico"><use href="#i-settings"/></svg><span>Administrator</span></div>
-          <div class="cert reveal spotlight" data-delay="40"><svg class="ico"><use href="#i-ai"/></svg><span>AI Associate</span></div>
-          <div class="cert reveal spotlight" data-delay="80"><svg class="ico"><use href="#i-agent"/></svg><span>Agentforce Specialist</span></div>
-          <div class="cert reveal spotlight" data-delay="120"><svg class="ico"><use href="#i-blocks"/></svg><span>Platform App Builder</span></div>
-          <div class="cert reveal spotlight"><svg class="ico"><use href="#i-layers"/></svg><span>OmniStudio Developer</span></div>
-          <div class="cert reveal spotlight" data-delay="40"><svg class="ico"><use href="#i-code"/></svg><span>Platform Developer I</span></div>
-          <div class="cert reveal spotlight" data-delay="80"><svg class="ico"><use href="#i-js"/></svg><span>JavaScript Developer I</span></div>
-          <div class="cert reveal spotlight" data-delay="120"><svg class="ico"><use href="#i-experience"/></svg><span>Experience Cloud Consultant</span></div>
-          <div class="cert reveal spotlight"><svg class="ico"><use href="#i-service"/></svg><span>Service Cloud Consultant</span></div>
-          <div class="cert reveal spotlight" data-delay="40"><svg class="ico"><use href="#i-sales"/></svg><span>Sales Cloud Consultant</span></div>
-          <div class="cert reveal spotlight" data-delay="80"><svg class="ico"><use href="#i-data"/></svg><span>Data Cloud Consultant</span></div>
-          <div class="cert reveal spotlight" data-delay="120"><svg class="ico"><use href="#i-tag"/></svg><span>CPQ Specialist</span></div>
+          <button class="cert reveal" type="button" aria-pressed="false">
+            <span class="cert__inner">
+              <span class="cert__face cert__front"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg><span class="cert__name">Administrator</span><span class="cert__hint" aria-hidden="true">↻</span></span>
+              <span class="cert__face cert__back"><span class="cert__track cert__track--admin">Admin</span><span class="cert__scope">Security, automation, data and user management</span></span>
+            </span>
+          </button>
+          <button class="cert reveal" type="button" aria-pressed="false" data-delay="40">
+            <span class="cert__inner">
+              <span class="cert__face cert__front"><svg class="ico" aria-hidden="true"><use href="#i-ai"/></svg><span class="cert__name">AI Associate</span><span class="cert__hint" aria-hidden="true">↻</span></span>
+              <span class="cert__face cert__back"><span class="cert__track cert__track--ai">AI</span><span class="cert__scope">Trusted AI, data quality and CRM AI fundamentals</span></span>
+            </span>
+          </button>
+          <button class="cert reveal" type="button" aria-pressed="false" data-delay="80">
+            <span class="cert__inner">
+              <span class="cert__face cert__front"><svg class="ico" aria-hidden="true"><use href="#i-agent"/></svg><span class="cert__name">Agentforce Specialist</span><span class="cert__hint" aria-hidden="true">↻</span></span>
+              <span class="cert__face cert__back"><span class="cert__track cert__track--ai">AI</span><span class="cert__scope">Agents, topics, actions and prompt templates</span></span>
+            </span>
+          </button>
+          <button class="cert reveal" type="button" aria-pressed="false" data-delay="120">
+            <span class="cert__inner">
+              <span class="cert__face cert__front"><svg class="ico" aria-hidden="true"><use href="#i-blocks"/></svg><span class="cert__name">Platform App Builder</span><span class="cert__hint" aria-hidden="true">↻</span></span>
+              <span class="cert__face cert__back"><span class="cert__track cert__track--platform">Platform</span><span class="cert__scope">Declarative apps, data models and Lightning UI</span></span>
+            </span>
+          </button>
+          <button class="cert reveal" type="button" aria-pressed="false">
+            <span class="cert__inner">
+              <span class="cert__face cert__front"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg><span class="cert__name">OmniStudio Developer</span><span class="cert__hint" aria-hidden="true">↻</span></span>
+              <span class="cert__face cert__back"><span class="cert__track cert__track--dev">Developer</span><span class="cert__scope">FlexCards, OmniScripts and Integration Procedures</span></span>
+            </span>
+          </button>
+          <button class="cert reveal" type="button" aria-pressed="false" data-delay="40">
+            <span class="cert__inner">
+              <span class="cert__face cert__front"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg><span class="cert__name">Platform Developer I</span><span class="cert__hint" aria-hidden="true">↻</span></span>
+              <span class="cert__face cert__back"><span class="cert__track cert__track--dev">Developer</span><span class="cert__scope">Apex, SOQL, triggers and LWC fundamentals</span></span>
+            </span>
+          </button>
+          <button class="cert reveal" type="button" aria-pressed="false" data-delay="80">
+            <span class="cert__inner">
+              <span class="cert__face cert__front"><svg class="ico" aria-hidden="true"><use href="#i-js"/></svg><span class="cert__name">JavaScript Developer I</span><span class="cert__hint" aria-hidden="true">↻</span></span>
+              <span class="cert__face cert__back"><span class="cert__track cert__track--dev">Developer</span><span class="cert__scope">Modern JavaScript, LWC and async patterns</span></span>
+            </span>
+          </button>
+          <button class="cert reveal" type="button" aria-pressed="false" data-delay="120">
+            <span class="cert__inner">
+              <span class="cert__face cert__front"><svg class="ico" aria-hidden="true"><use href="#i-experience"/></svg><span class="cert__name">Experience Cloud Consultant</span><span class="cert__hint" aria-hidden="true">↻</span></span>
+              <span class="cert__face cert__back"><span class="cert__track cert__track--consult">Consultant</span><span class="cert__scope">Sites, portals, sharing and external users</span></span>
+            </span>
+          </button>
+          <button class="cert reveal" type="button" aria-pressed="false">
+            <span class="cert__inner">
+              <span class="cert__face cert__front"><svg class="ico" aria-hidden="true"><use href="#i-service"/></svg><span class="cert__name">Service Cloud Consultant</span><span class="cert__hint" aria-hidden="true">↻</span></span>
+              <span class="cert__face cert__back"><span class="cert__track cert__track--consult">Consultant</span><span class="cert__scope">Case management, Omni-Channel and Knowledge</span></span>
+            </span>
+          </button>
+          <button class="cert reveal" type="button" aria-pressed="false" data-delay="40">
+            <span class="cert__inner">
+              <span class="cert__face cert__front"><svg class="ico" aria-hidden="true"><use href="#i-sales"/></svg><span class="cert__name">Sales Cloud Consultant</span><span class="cert__hint" aria-hidden="true">↻</span></span>
+              <span class="cert__face cert__back"><span class="cert__track cert__track--consult">Consultant</span><span class="cert__scope">Lead-to-opportunity, forecasting and territories</span></span>
+            </span>
+          </button>
+          <button class="cert reveal" type="button" aria-pressed="false" data-delay="80">
+            <span class="cert__inner">
+              <span class="cert__face cert__front"><svg class="ico" aria-hidden="true"><use href="#i-data"/></svg><span class="cert__name">Data Cloud Consultant</span><span class="cert__hint" aria-hidden="true">↻</span></span>
+              <span class="cert__face cert__back"><span class="cert__track cert__track--consult">Consultant</span><span class="cert__scope">Ingestion, identity resolution and segments</span></span>
+            </span>
+          </button>
+          <button class="cert reveal" type="button" aria-pressed="false" data-delay="120">
+            <span class="cert__inner">
+              <span class="cert__face cert__front"><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg><span class="cert__name">CPQ Specialist</span><span class="cert__hint" aria-hidden="true">↻</span></span>
+              <span class="cert__face cert__back"><span class="cert__track cert__track--consult">Consultant</span><span class="cert__scope">Pricing, product rules and quote templates</span></span>
+            </span>
+          </button>
         </div>
+        <p class="cert-note mono">Hover, tap or press Enter on a card to flip it.</p>
 
         <div class="cred-split">
           <div class="cred-group reveal">
@@ -564,7 +704,7 @@
         <div class="awards">
           <button class="award award--wide reveal spotlight" data-lightbox="assets/img/achiever-award.png" data-caption="Achiever's Award · Salesforce Global Delivery Center">
             <div class="award__media">
-              <img src="assets/img/achiever-award.png" alt="Salesforce Achiever's Award certificate presented to Mritunjaya Pancholi" loading="lazy" width="554" height="320" />
+              <img src="assets/img/achiever-award.png" alt="Salesforce Achiever's Award certificate presented to Mritunjaya Pancholi" loading="lazy" decoding="async" width="554" height="320" />
               <span class="award__zoom"><svg class="ico"><use href="#i-expand"/></svg></span>
             </div>
             <div class="award__body">
@@ -576,7 +716,7 @@
 
           <button class="award award--tall reveal spotlight" data-delay="100" data-lightbox="assets/img/living-values-award.png" data-caption="FY24 AMERS Professional Services · Living our Values Award">
             <div class="award__media">
-              <img src="assets/img/living-values-award.png" alt="FY24 AMERS Professional Services Living our Values Award trophy" loading="lazy" width="522" height="695" />
+              <img src="assets/img/living-values-award.png" alt="FY24 AMERS Professional Services Living our Values Award trophy" loading="lazy" decoding="async" width="522" height="695" />
               <span class="award__zoom"><svg class="ico"><use href="#i-expand"/></svg></span>
             </div>
             <div class="award__body">
@@ -626,15 +766,15 @@
     </section>
 
     <!-- ============ CONTACT ============ -->
-    <section class="section contact" id="contact">
-      <div class="contact__glow" aria-hidden="true"></div>
+    <section class="section contact" id="contact" data-pause>
+      <div class="gyro" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
       <div class="container contact__inner">
         <p class="section-label reveal"><span>08</span> Contact</p>
         <h2 class="contact__title reveal">Let's build something<br /><em>remarkable.</em></h2>
         <p class="section-sub reveal">Open to conversations about Salesforce architecture, Revenue Cloud, developer tooling, or just swapping notes on the ecosystem.</p>
 
         <div class="contact__mail reveal">
-          <a href="mailto:mpmritunjaya@gmail.com" class="mail-link magnetic">mpmritunjaya@gmail.com</a>
+          <a href="mailto:mpmritunjaya@gmail.com" class="mail-link magnetic" aria-label="Email mpmritunjaya@gmail.com">mpmritunjaya@gmail.com</a>
           <button class="copy-btn" data-copy="mpmritunjaya@gmail.com" aria-label="Copy email address">
             <svg class="ico ico--copy"><use href="#i-copy"/></svg><svg class="ico ico--done"><use href="#i-check"/></svg>
           </button>
@@ -653,7 +793,7 @@
   <footer class="footer">
     <div class="container footer__inner">
       <span>© <span id="year"></span> Mritunjaya Pancholi</span>
-      <span class="footer__mid">Designed &amp; built with care · Jaipur</span>
+      <span class="footer__credits">Planet maps: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY</a>) · Pluto: <a href="https://commons.wikimedia.org/wiki/File:Pluto-map-sept-16-2015.jpg" target="_blank" rel="noopener" title="Pluto map by Snowfall-The-Cat from NASA/JPL/SwRI New Horizons imagery">NASA/JPL/SwRI</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA</a>)</span>
       <a href="#top" class="footer__top">Back to top ↑</a>
     </div>
   </footer>
@@ -662,11 +802,12 @@
   <dialog class="lightbox" id="lightbox">
     <button class="lightbox__close" aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button>
     <figure>
-      <img src="" alt="" />
+      <img alt="" decoding="async" />
       <figcaption></figcaption>
     </figure>
   </dialog>
 
   <script src="script.js"></script>
+  <script src="solar.js"></script>
 </body>
 </html>
